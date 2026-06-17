@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* GridPattern (copied from AIDE landing): faint lines + filled highlight cells */
+  --grid-line: rgba(17, 24, 32, 0.1);
+  --grid-cell-highlight: rgba(17, 24, 32, 0.18);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-ink antialiased;
+}
+
+/* =================== Phone mockup =================== */
+.phone-frame {
+  border-radius: 2.75rem;
+  background: #0b0b0f;
+  padding: 0.6rem;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.12),
+    0 30px 60px -20px rgba(229, 56, 79, 0.25),
+    0 40px 80px -40px rgba(0, 0, 0, 0.45);
+}
+.phone-screen {
+  position: relative;
+  border-radius: 2.25rem;
+  background: #ffffff;
+  overflow: hidden;
+}
+.phone-notch {
+  position: absolute;
+  top: 0.95rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38%;
+  height: 1.5rem;
+  background: #0b0b0f;
+  border-radius: 999px;
+  z-index: 30;
+}
+
+/* =================== Chat bubbles =================== */
+.bubble {
+  max-width: 86%;
+  padding: 0.6rem 0.85rem;
+  border-radius: 1.1rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: bubble-in 0.45s var(--ease) forwards;
+}
+.bubble-agent {
+  align-self: flex-start;
+  background: #f4f4f5;
+  color: #0b0b0f;
+  border-bottom-left-radius: 0.35rem;
+}
+.bubble-user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #fb5570, #e5384f);
+  color: #fff;
+  border-bottom-right-radius: 0.35rem;
+}
+.bubble-card {
+  align-self: flex-start;
+  width: 86%;
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  border-radius: 1rem;
+  padding: 0.7rem 0.85rem;
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: translateY(8px);
+  animation: bubble-in 0.45s var(--ease) forwards;
+}
+.chip {
+  align-self: flex-end;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #e5384f;
+  background: #fff1f3;
+  border: 1px solid #ffe0e5;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  opacity: 0;
+  animation: bubble-in 0.4s var(--ease) forwards;
+}
+@keyframes bubble-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =================== Product demo tabs =================== */
+.demo-tab {
+  flex: 0 0 auto;
+  text-align: left;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 0.9rem 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+  min-width: 220px;
+}
+@media (min-width: 1024px) {
+  .demo-tab {
+    min-width: 0;
+  }
+}
+.demo-tab:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+}
+.demo-tab.is-active {
+  border-color: rgba(251, 85, 112, 0.6);
+  background: rgba(251, 85, 112, 0.1);
+}
+
+/* =================== FAQ accordion =================== */
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq .faq-icon {
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: #e5384f;
+  transition: transform 0.25s var(--ease);
+  line-height: 1;
+}
+.faq[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+/* =================== Chat widget =================== */
+.chat-panel {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px) scale(0.96);
+  pointer-events: none;
+  transition:
+    opacity 0.25s var(--ease),
+    transform 0.25s var(--ease),
+    visibility 0.25s;
+}
+#chat-widget:hover .chat-panel,
+#chat-widget.is-open .chat-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+#chat-widget:hover .launcher-chat,
+#chat-widget.is-open .launcher-chat {
+  transform: scale(0) rotate(-90deg);
+  opacity: 0;
+}
+#chat-widget:hover .launcher-close,
+#chat-widget.is-open .launcher-close {
+  transform: scale(1) rotate(0);
+  opacity: 1;
+}
+#chat-widget:hover .chat-badge,
+#chat-widget.is-open .chat-badge {
+  opacity: 0;
+}
+.chat-ping {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(251, 85, 112, 0.55);
+  z-index: -1;
+  animation: chat-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+#chat-widget:hover .chat-ping,
+#chat-widget.is-open .chat-ping {
+  animation: none;
+}
+@keyframes chat-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  75%,
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+.quick-reply {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e5384f;
+  background: #fff1f3;
+  border: 1px solid #ffe0e5;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s var(--ease);
+}
+.quick-reply:hover {
+  background: #e5384f;
+  color: #fff;
+  border-color: #e5384f;
+}
+
+/* =================== Scroll reveal =================== */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
+  will-change: opacity, transform;
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =================== Reduced motion =================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .bubble,
+  .bubble-card,
+  .chip {
+    opacity: 1;
+    transform: none;
+  }
+}
